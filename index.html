@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111a24"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Flight Procedures</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="icon" href="icons/icon-192.png"><link rel="stylesheet" href="style.css">
+<script src="fa50.js" defer></script><script src="csv.js" defer></script><script src="app.js" defer></script>
+</head>
+<body>
+<div id="app">
+<header>
+<button id="libraryBtn" class="quiet" aria-label="Aircraft library"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h7l2 3h9v12H3z"/></svg><span>Aircraft</span></button>
+<div class="brand">FLIGHT PROCEDURES</div>
+<button id="settingsBtn" class="quiet" aria-label="Display settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="10" cy="18" r="2"/></svg></button>
+</header>
+<section id="viewer" class="screen" hidden>
+<div class="phasehead"><div class="aircraft" id="aircraftName"></div><div class="phasebar"><h1 id="phaseTitle"></h1><button id="phaseBtn" class="phasepick" aria-label="Select phase"><span id="phaseCount"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div></div>
+<main id="procedure" tabindex="0" aria-label="Procedure items"></main>
+<footer><button id="prev" class="nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg> PREV</button><div class="nextlabel"><span id="nextText"></span></div><button id="next" class="nav primary">NEXT <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></footer>
+</section>
+<section id="library" class="screen library" hidden><main class="librarybody"><div class="librarytitle"><h1>Aircraft Library</h1><button class="primary" id="importBtn">+ Import CSV</button></div><div id="aircraftList"></div><p class="hint">Import a CSV with Phase, Section, Item and Action columns. All profiles stay on this device.</p></main></section>
+<div id="notice" role="status" hidden></div>
+</div>
+<dialog id="phases"><div class="dialoghead"><h2>Select phase</h2><button data-close="phases" aria-label="Close">✕</button></div><div id="phaseList" class="phaseList"></div></dialog>
+<dialog id="settings"><div class="dialoghead"><h2>Display settings</h2><button data-close="settings" aria-label="Close">✕</button></div><div class="settingsbody"><label for="theme">Appearance</label><select id="theme"><option value="dark">Night</option><option value="light">Day</option></select><label for="font">Text size <span id="sizeValue"></span></label><input id="font" type="range" min="14" max="26" step="1"><p id="offlineState" class="hint"></p><span class="hint">Flight Procedures · v1.0</span></div></dialog>
+<dialog id="importDialog"><form id="importForm"><div class="dialoghead"><h2 id="importTitle">Import aircraft</h2><button type="button" data-close="importDialog" aria-label="Close">✕</button></div><div class="settingsbody"><label for="file">CSV file</label><input id="file" type="file" accept=".csv,text/csv,text/plain" required><label for="profileName">Aircraft name</label><input id="profileName" type="text" maxlength="100" required placeholder="e.g. Falcon 50"><p id="importError" role="alert"></p><button id="confirmImport" type="submit" class="primary">Import</button></div></form></dialog>
+<dialog id="deleteDialog"><div class="dialoghead"><h2>Delete aircraft?</h2><button data-close="deleteDialog" aria-label="Close">✕</button></div><div class="settingsbody"><p id="deleteText"></p><button id="confirmDelete" class="danger">Delete profile</button><button data-close="deleteDialog">Cancel</button></div></dialog>
+</body></html>
